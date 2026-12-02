@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Turno D Planner · 2027</title>
+  <style>
+    :root{--navy:#102a43;--muted:#748091;--paper:#f4f7f9;--line:#e8edf2;--white:#fff;--morning:#d99a25;--morning-soft:#fff2cc;--afternoon:#e26d3d;--afternoon-soft:#fce4d6;--night:#5b4b9a;--night-soft:#e8e3f7;--vacation:#2c9b70;--vacation-soft:#ddf4ea;--rest:#748091;--rest-soft:#e9edf2;--holiday:#d6535b;--holiday-soft:#fde2e3}
+    *{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--navy);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif} button{font:inherit;cursor:pointer;border:0}.app{max-width:850px;margin:0 auto;padding:22px 18px 42px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.kicker{font-size:11px;letter-spacing:1.5px;font-weight:900;color:var(--muted);margin-bottom:5px}.title{font-size:clamp(27px,5vw,38px);line-height:1;font-weight:950;letter-spacing:-1.2px}.badge{background:var(--navy);color:white;border-radius:14px;padding:10px 13px;font-size:11px;font-weight:900;letter-spacing:1px}.intro{display:flex;align-items:center;gap:18px;background:#e7f0f5;border-radius:22px;padding:18px;margin-bottom:15px}.intro-copy{flex:1}.intro h2{font-size:20px;margin:0 0 5px}.intro p{font-size:13px;line-height:1.5;color:#51606f;margin:0}.mark{width:58px;height:58px;border-radius:18px;background:white;display:grid;place-items:center;color:var(--night);font-size:23px;font-weight:950;transform:rotate(-5deg)}.month-bar{background:white;border:1px solid var(--line);border-radius:19px;padding:10px;display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;box-shadow:0 8px 24px #102a4308}.arrow{width:42px;height:42px;border-radius:14px;background:#eef3f6;color:var(--navy);font-size:31px;line-height:30px}.arrow:disabled{opacity:.35;cursor:not-allowed}.month{text-align:center}.month small{display:block;color:#8a97a6;letter-spacing:1.3px;font-size:10px;font-weight:900}.month strong{display:block;font-size:24px;margin-top:3px}.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:14px}.summary-card{background:white;border:1px solid var(--line);border-radius:15px;text-align:center;padding:10px}.summary-card b{font-size:20px}.summary-card span{display:block;color:#8a97a6;font-size:11px;font-weight:700;margin-top:2px}.calendar{background:white;border:1px solid var(--line);border-radius:22px;padding:14px;box-shadow:0 10px 26px #102a430d}.weekdays,.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}.weekdays{margin-bottom:8px}.weekdays div{text-align:center;color:var(--muted);font-size:12px;font-weight:900;letter-spacing:.5px}.day{min-height:76px;border:1.5px solid transparent;border-radius:13px;padding:8px 4px 7px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;transition:.16s ease}.day:hover{transform:translateY(-2px);box-shadow:0 5px 14px #102a4320}.day.selected{border:2.5px solid var(--navy);box-shadow:0 5px 14px #102a4325}.day.empty{visibility:hidden}.num{font-size:14px;font-weight:900}.code{width:25px;height:25px;border-radius:50%;display:grid;place-items:center;color:white;font-size:12px;font-weight:950}.hint{text-align:center;color:#8a97a6;font-size:11px;margin:13px 0 0}.detail{background:white;border:1px solid var(--line);border-left:5px solid var(--holiday);border-radius:18px;padding:16px;margin-top:14px;display:flex;justify-content:space-between;align-items:center}.eyebrow{font-size:10px;color:#8a97a6;font-weight:950;letter-spacing:.8px}.date{font-size:17px;font-weight:950;margin-top:4px;text-transform:capitalize}.label{font-size:13px;color:#51606f;margin-top:4px}.detail-code{width:47px;height:47px;border-radius:14px;color:white;display:grid;place-items:center;font-size:21px;font-weight:950}.legend{margin-top:19px}.legend-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}.legend h3{font-size:16px;margin:0}.legend-head span{font-size:12px;color:#8a97a6;font-weight:700}.legend-items{display:flex;flex-wrap:wrap;gap:9px}.legend-item{background:white;border:1px solid var(--line);border-radius:12px;padding:7px 9px;display:flex;align-items:center;gap:7px;font-size:11px;font-weight:750;color:#51606f}.swatch{width:24px;height:24px;border-radius:8px;color:#fff;display:grid;place-items:center;font-size:11px;font-weight:950}.footer{text-align:center;color:#9aa5b1;font-size:11px;margin-top:22px}@media(max-width:520px){.app{padding:17px 12px 32px}.day{min-height:64px;padding-top:6px}.calendar{padding:10px}.grid,.weekdays{gap:5px}.day .num{font-size:12px}.day .code{width:23px;height:23px}.intro{padding:15px}.summary-card span{font-size:10px}}
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="top"><div><div class="kicker">PLANIFICADOR LABORAL</div><div class="title">Mi calendario</div></div><div class="badge">TURNO D</div></header>
+    <section class="intro"><div class="intro-copy"><h2>Calendario 2027</h2><p>Consulta rápidamente tu jornada, tus descansos y tus vacaciones.</p></div><div class="mark">27</div></section>
+    <section class="month-bar"><button class="arrow" id="prev" aria-label="Mes anterior">‹</button><div class="month"><small>MES ACTIVO</small><strong id="monthName">Enero</strong></div><button class="arrow" id="next" aria-label="Mes siguiente">›</button></section>
+    <section class="summary"><div class="summary-card"><b id="shiftCount">0</b><span>días de turno</span></div><div class="summary-card"><b id="restCount">0</b><span>descansos</span></div><div class="summary-card"><b id="vacationCount">0</b><span>vacaciones</span></div></section>
+    <section class="calendar"><div class="weekdays"><div>L</div><div>M</div><div>X</div><div>J</div><div>V</div><div>S</div><div>D</div></div><div class="grid" id="grid"></div><div class="hint">Toca un día para ver el detalle completo</div></section>
+    <section class="detail" id="detail"><div><div class="eyebrow">DÍA SELECCIONADO · TURNO D</div><div class="date" id="detailDate"></div><div class="label" id="detailLabel"></div></div><div class="detail-code" id="detailCode"></div></section>
+    <section class="legend"><div class="legend-head"><h3>Código y significado</h3><span>Turno D</span></div><div class="legend-items" id="legend"></div></section>
+    <div class="footer">Datos organizados a partir de Calendario_2027.pdf · Turno D PET</div>
+  </main>
+  <script>
+    const months=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+    const values=[
+      ['F','D','D','1','1','1','1','1','1','1','D','D','D','D','D','D','D','2','2','2','2','2','D','D','3','3','3','3','3','3','3'],
+      ['D','D','D','D','D','D','D','1','1','1','1','1','1','1','D','D','D','D','D','D','D','2','2','2','2','2','D','D'],
+      ['3','3','3','3','3','3','3','D','D','D','D','D','D','1','1','1','1','1','1','1','V','V','V','V','F','D','D','2','2','2','2'],
+      ['2','2','D','D','3','3','3','3','3','3','3','D','D','D','1','D','D','D','1','1','1','1','1','1','1','D','D','D','D','D'],
+      ['F','D','2','2','2','2','2','D','D','3','3','3','3','3','3','3','F','D','D','D','D','D','D','1','1','1','1','1','1','1','D'],
+      ['D','D','D','D','D','D','2','2','2','2','2','D','D','F','3','3','3','3','3','3','V','V','V','2','2','D','D','2','2','2'],
+      ['D','D','1','1','1','1','1','1','1','D','D','3','3','3','3','3','3','3','D','D','D','2','2','D','D','2','2','2','D','D','1'],
+      ['1','V','V','V','V','V','D','D','V','V','V','V','V','D','D','V','V','V','V','V','D','D','1','1','1','1','1','1','D','2','2'],
+      ['2','2','2','D','D','3','3','3','3','3','3','3','D','D','D','D','D','D','D','2','2','2','2','2','D','D','3','3','3','3'],
+      ['3','3','3','D','D','D','D','D','D','D','1','1','1','1','1','1','1','D','D','D','D','D','D','D','2','2','2','2','2','D','D'],
+      ['3','3','3','3','3','3','3','D','D','D','D','D','D','1','1','1','1','1','1','1','D','D','D','D','D','D','D','2','2','2'],
+      ['2','2','2','D','D','3','3','3','3','3','3','3','D','D','D','D','D','D','D','1','1','1','1','1','F','1','D','D','D','D','D']
+    ];
+    const info={
+      '1':{name:'Turno de mañana',short:'Mañana',color:'#d99a25',soft:'#fff2cc'},
+      '2':{name:'Turno de tarde',short:'Tarde',color:'#e26d3d',soft:'#fce4d6'},
+      '3':{name:'Turno de noche',short:'Noche',color:'#5b4b9a',soft:'#e8e3f7'},
+      'V':{name:'Vacaciones',short:'Vacaciones',color:'#2c9b70',soft:'#ddf4ea'},
+      'D':{name:'Descanso',short:'Descanso',color:'#748091',soft:'#e9edf2'},
+      'F':{name:'Festivo',short:'Festivo',color:'#d6535b',soft:'#fde2e3'}
+    };
+    let month=0, selected=1;
+    const $=id=>document.getElementById(id);
+    function dateText(day){return `${day} de ${months[month].toLowerCase()} de 2027`}
+    function render(){
+      $('monthName').textContent=months[month]; $('prev').disabled=month===0; $('next').disabled=month===11;
+      const days=values[month], first=new Date(2027,month,1).getDay(), offset=first===0?6:first-1, grid=$('grid'); grid.innerHTML='';
+      for(let i=0;i<offset;i++){const e=document.createElement('div');e.className='day empty';grid.appendChild(e)}
+      days.forEach((code,i)=>{const day=i+1, x=info[code], el=document.createElement('button');el.className='day'+(day===selected?' selected':'');el.style.background=x.soft;el.style.borderColor=day===selected?'#102a43':x.soft;el.innerHTML=`<span class="num">${day}</span><span class="code" style="background:${x.color}">${code}</span>`;el.setAttribute('aria-label',`${dateText(day)} — ${x.name}`);el.onclick=()=>{selected=day;render()};grid.appendChild(el)});
+      while(grid.children.length%7){const e=document.createElement('div');e.className='day empty';grid.appendChild(e)}
+      const counts=days.reduce((a,c)=>(a[c]=(a[c]||0)+1,a),{}); $('shiftCount').textContent=(counts['1']||0)+(counts['2']||0)+(counts['3']||0); $('restCount').textContent=counts.D||0; $('vacationCount').textContent=counts.V||0;
+      const current=info[days[selected-1]]||info.D; $('detail').style.borderLeftColor=current.color; $('detailDate').textContent=dateText(selected); $('detailLabel').textContent=current.name; $('detailCode').textContent=days[selected-1]; $('detailCode').style.background=current.color;
+    }
+    $('prev').onclick=()=>{if(month>0){month--;selected=1;render()}}; $('next').onclick=()=>{if(month<11){month++;selected=1;render()}};
+    $('legend').innerHTML=['1','2','3','V','D','F'].map(code=>`<div class="legend-item"><span class="swatch" style="background:${info[code].color}">${code}</span>${info[code].short}</div>`).join('');
+    render();
+  </script>
+</body>
+</html>
